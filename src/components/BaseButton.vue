@@ -1,12 +1,19 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 const props = defineProps<{
   title: string
   path: string
 }>()
+
+const internal = computed(() => props.path.startsWith('/') && !props.path.startsWith('//'))
 </script>
 
 <template>
-  <a :href="props.path" class="button">
+  <RouterLink v-if="internal" :to="props.path" class="button">
+    {{ props.title }}
+  </RouterLink>
+  <a v-else :href="props.path" class="button">
     {{ props.title }}
   </a>
 </template>

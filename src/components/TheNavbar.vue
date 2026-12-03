@@ -3,7 +3,8 @@ import type { NavButtonProps } from '../types/customTypes'
 import TheAestheticPicker from './TheAestheticPicker.vue'
 import TheMobileMenuTrig from './TheMobileMenuTrig.vue'
 import NavButton from './NavButton.vue'
-import { ref, onMounted, onUnmounted, watchEffect } from 'vue'
+import { ref, onMounted, onUnmounted, watch } from 'vue'
+import { useRoute } from 'vue-router'
 
 const navButtons: NavButtonProps[] = [
   {
@@ -26,18 +27,13 @@ const navButtons: NavButtonProps[] = [
   }
 ]
 
-/**
- * Determines if a navigation item is active based on its ID.
- */
-const activeItem = ref<string>('nav-item-work') // Default active item
+const route = useRoute()
 
-function isActive(navItemId: string) {
-  return activeItem.value === navItemId ? 'active' : 'inactive'
-}
-
-function handleNavItemClick(navItem: NavButtonProps) {
-  activeItem.value = navItem.id // Update active item on click
-  document.getElementsByTagName('title')[0].innerHTML = navItem.title
+function isActive(path: string) {
+  if (path === '/work') {
+    return route.path === '/work' || route.path.startsWith('/work/')
+  }
+  return route.path === path
 }
 
 /**
@@ -64,6 +60,13 @@ const mobileMenuState = ref<string>('inactive')
 function toggleMobileMenuState() {
   mobileMenuState.value = mobileMenuState.value === 'active' ? 'inactive' : 'active'
 }
+
+watch(
+  () => route.path,
+  () => {
+    mobileMenuState.value = 'inactive'
+  }
+)
 </script>
 
 <template>
@@ -76,11 +79,7 @@ function toggleMobileMenuState() {
     />
     <ul :class="'in-page-navbar-items' + ' ' + mobileMenuState">
       <li v-for="navItem in navButtons" :key="navItem.id">
-        <NavButton
-          :navItem="navItem"
-          :state="isActive(navItem.id)"
-          @click.prevent="$emit('updateView', navItem.id), handleNavItemClick(navItem)"
-        />
+        <NavButton :navItem="navItem" :state="isActive(navItem.path) ? 'active' : 'inactive'" />
       </li>
     </ul>
   </nav>

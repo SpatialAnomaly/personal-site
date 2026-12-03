@@ -1,5 +1,6 @@
 [
   {
+    "slug": "card-1",
     "title": "Card 1",
     "description": "This is the description for card 1.",
     "color": "card-yellow",
@@ -12,9 +13,10 @@
         "large": "https://placehold.co/1600x1200"
       }
     },
-    "link": "/card1link"
+    "link": "/work/card-1"
   },
   {
+    "slug": "card-2",
     "title": "Card 2",
     "description": "This is the description for card 2.",
     "color": "card-red",
@@ -27,9 +29,10 @@
         "large": "https://placehold.co/1600x1200"
       }
     },
-    "link": "/card2link"
+    "link": "/work/card-2"
   },
   {
+    "slug": "card-3",
     "title": "Card 3",
     "description": "This is the description for card 3.",
     "color": "card-red",
@@ -42,9 +45,10 @@
         "large": "https://placehold.co/1600x1200"
       }
     },
-    "link": "/card3link"
+    "link": "/work/card-3"
   },
   {
+    "slug": "card-4",
     "title": "Card 4",
     "description": "This is the description for card 4.",
     "color": "card-yellow",
@@ -57,6 +61,6 @@
         "large": "https://placehold.co/1600x1200"
       }
     },
-    "link": "/card4link"
+    "link": "/work/card-4"
   }
 ]

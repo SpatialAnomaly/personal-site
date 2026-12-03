@@ -5,9 +5,18 @@ interface ImageSrcset {
   large: string
 }
 
-const props = defineProps<{
-  image: ImageSrcset
-}>()
+withDefaults(
+  defineProps<{
+    image?: ImageSrcset
+  }>(),
+  {
+    image: () => ({
+      large: 'https://placehold.co/1200x1200',
+      medium: 'https://placehold.co/800x800',
+      small: 'https://placehold.co/600x600'
+    })
+  }
+)
 </script>
 
 <template>

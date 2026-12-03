@@ -1,22 +1,6 @@
 <script setup lang="ts">
 import BaseCard from '../components/BaseCard.vue'
-
-import { ref, onMounted } from 'vue'
-
-const cards = ref([])
-
-const fetchCards = async () => {
-  try {
-    const response = await fetch('./src/assets/cardsData.json')
-    cards.value = await response.json()
-  } catch (error) {
-    console.error('Error fetching card data:', error)
-  }
-}
-
-onMounted(() => {
-  fetchCards()
-})
+import { workCards } from '@/data/work'
 </script>
 
 <template>
@@ -27,7 +11,7 @@ onMounted(() => {
       </div>
     </div>
     <div class="row">
-      <BaseCard v-for="(card, index) in cards" :key="index" :card="card" />
+      <BaseCard v-for="card in workCards" :key="card.slug" :card="card" />
     </div>
   </div>
 </template>

@@ -23,13 +23,13 @@ function handleClick() {
 
 <template>
   <header>
-    <div class="logo">
-      <div class="glyph"><BaseLogo /></div>
+    <RouterLink to="/work" class="logo">
+      <div class="glyph" aria-hidden="true"><BaseLogo /></div>
       <div class="wordmarks">
         <div class="wordmark-heading">{{ wordMarkHeading }}</div>
         <div class="wordmark-subheading">{{ wordMarkSubheading }}</div>
       </div>
-    </div>
+    </RouterLink>
     <ul class="socials">
       <li v-for="socialItem in socials" :key="socialItem.title">
         <a :href="socialItem.path" target="_blank" :title="socialItem.title">
@@ -66,6 +66,17 @@ header {
 
   @media screen and (max-width: gridvars.$lg-breakpoint) {
     padding: vars.$gapM;
+  }
+
+  a.logo {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: none;
+
+    &:hover,
+    &:active {
+      color: inherit;
+    }
   }
 
   .logo {

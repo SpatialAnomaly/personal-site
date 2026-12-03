@@ -1,26 +1,9 @@
 <script setup lang="ts">
+import type { WorkCard } from '@/types/customTypes'
 import BaseButton from './BaseButton.vue'
 
-interface ImageSrcset {
-  small: string
-  medium: string
-  large: string
-}
-
-interface Card {
-  title: string
-  description: string
-  color: string
-  image: {
-    src: string
-    alt: string
-    srcset: ImageSrcset
-  }
-  link: string
-}
-
-const props = defineProps<{
-  card: Card
+defineProps<{
+  card: WorkCard
 }>()
 </script>
 
@@ -39,7 +22,7 @@ const props = defineProps<{
             <!-- Default image if none of the above media queries match -->
             <img :src="card.image.src" :alt="card.image.alt" />
           </picture>
-          <a :href="card.link" class="card-thumb-link" :title="card.title"></a>
+          <RouterLink :to="card.link" class="card-thumb-link" :title="card.title"></RouterLink>
         </div>
         <div class="card-content">
           <div class="card-title">
@@ -65,11 +48,7 @@ const props = defineProps<{
 .card-wrap {
   .card {
     position: relative;
-    transition: all 0.32s ease-in-out;
-    transform: scale(1, 1);
-    transform-origin: 50% 50%;
     &:hover {
-      transform: scale(1.06, 1.06);
       z-index: 1;
     }
     .card-thumb {
@@ -129,11 +108,6 @@ const props = defineProps<{
   .card-wrap {
     .card {
       position: relative;
-      transition: none;
-      transform: scale(1, 1);
-      &:hover {
-        transform: scale(1, 1);
-      }
       &.card-yellow {
         border-left: 8px solid vars.$yellow;
       }
@@ -170,13 +144,9 @@ const props = defineProps<{
 .style-skue {
   .card-wrap {
     .card {
-      transition: all 0.16s ease-in-out;
-      transform: scale(1, 1);
-      transform-origin: 50% 50%;
       background-color: vars.$white;
       box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.4);
       &:hover {
-        transform: scale(1, 1);
         z-index: 1;
       }
       .card-thumb {

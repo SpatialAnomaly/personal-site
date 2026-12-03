@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { NavButtonProps } from '../types/customTypes'
-import { defineProps } from 'vue'
+
 const props = defineProps<{
   navItem: NavButtonProps
   state: string
@@ -8,10 +8,10 @@ const props = defineProps<{
 </script>
 
 <template>
-  <button :id="props.navItem.id" :class="'nav-button ' + props.state">
+  <RouterLink :id="props.navItem.id" :to="props.navItem.path" :class="'nav-button ' + props.state">
     <span>{{ props.navItem.title }}</span>
     <i :class="props.navItem.icon"></i>
-  </button>
+  </RouterLink>
 </template>
 
 <style scoped lang="scss">
