@@ -34,23 +34,4 @@ import { ref } from 'vue'
   fill: vars.$white;
   stroke-width: 0px;
 }
-
-.style-brute {
-  header {
-    .cls-1 {
-      fill: vars.$gray-darker;
-    }
-  }
-  footer {
-    .cls-1 {
-      fill: vars.$white;
-    }
-  }
-}
-
-.style-skue {
-  .cls-1 {
-    fill: vars.$gray-darker;
-  }
-}
 </style>

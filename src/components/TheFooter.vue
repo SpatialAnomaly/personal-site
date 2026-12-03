@@ -65,18 +65,4 @@ footer {
     }
   }
 }
-
-.style-brute {
-  footer {
-    background-color: vars.$gray-darker;
-    color: vars.$white;
-  }
-}
-
-.style-skue {
-  footer {
-    background-color: vars.$gray-dark;
-    color: vars.$white;
-  }
-}
 </style>

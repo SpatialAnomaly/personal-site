@@ -13,8 +13,6 @@
     "format": "prettier --write src/"
   },
   "dependencies": {
-    "@fontsource/bebas-neue": "^5.0.20",
-    "@fontsource/outfit": "^5.0.13",
     "@fontsource/platypi": "^5.0.2",
     "@fontsource/rubik": "^5.0.20",
     "@formkit/vue": "^1.6.5",

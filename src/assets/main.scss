@@ -13,20 +13,7 @@
 @import 'typography';
 @import 'forms';
 
-// Style Themes
 body {
   color: $white;
   background-color: $blue;
-  &.style-roundabout {
-    color: $white;
-    background-color: $blue;
-  }
-  &.style-brute {
-    color: $gray-dark;
-    background-color: $white;
-  }
-  &.style-skue {
-    color: $gray-dark;
-    background-color: $gray-lighter;
-  }
 }

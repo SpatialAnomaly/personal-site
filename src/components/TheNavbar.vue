@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { NavButtonProps } from '../types/customTypes'
-import TheAestheticPicker from './TheAestheticPicker.vue'
 import TheMobileMenuTrig from './TheMobileMenuTrig.vue'
 import NavButton from './NavButton.vue'
 import { ref, onMounted, onUnmounted, watch } from 'vue'
@@ -71,7 +70,6 @@ watch(
 
 <template>
   <nav class="in-page-navbar">
-    <TheAestheticPicker title="Choose Aesthetic" />
     <TheMobileMenuTrig
       v-if="windowWidth <= 576"
       @click.prevent="toggleMobileMenuState"

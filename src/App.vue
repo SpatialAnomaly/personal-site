@@ -10,8 +10,6 @@ import TheFooter from './components/TheFooter.vue'
 // Fonts
 import '@fontsource/platypi'
 import '@fontsource/rubik'
-import '@fontsource/bebas-neue'
-import '@fontsource/outfit'
 
 /*
 function onRory() {
@@ -92,17 +90,5 @@ Nuxt, SSR Server Side Rendering
 
 .fade-leave-to {
   opacity: 0;
-}
-
-.style-brute {
-  .content {
-    transition: none;
-  }
-}
-
-.style-skue {
-  .content {
-    transition: all 0.16s linear;
-  }
 }
 </style>
