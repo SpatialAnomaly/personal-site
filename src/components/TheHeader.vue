@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import BaseLogo from './BaseLogo.vue'
+import TheNavbar from './TheNavbar.vue'
 
 defineProps<{
   altTxt: string
   wordMarkHeading: string
   wordMarkSubheading: string
-  socials: Array<{ title: string; icon: string; path: string }>
 }>()
 
 //console.log('hello')
@@ -30,13 +29,7 @@ function handleClick() {
         <div class="wordmark-subheading">{{ wordMarkSubheading }}</div>
       </div>
     </RouterLink>
-    <ul class="socials">
-      <li v-for="socialItem in socials" :key="socialItem.title">
-        <a :href="socialItem.path" target="_blank" :title="socialItem.title">
-          <i :class="socialItem.icon"></i>
-        </a>
-      </li>
-    </ul>
+    <TheNavbar />
     <!--
       <div v-if="showPeople">
         <p class="lead" v-for="person in people" :key="person">
@@ -55,17 +48,23 @@ function handleClick() {
 @use '@/assets/_mixins.scss' as mixins;
 
 header {
+  position: relative;
   padding: vars.$gapL;
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   align-content: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: vars.$gapM;
   @include mixins.outer-wrap;
 
   @media screen and (max-width: gridvars.$lg-breakpoint) {
     padding: vars.$gapM;
+  }
+
+  @media screen and (max-width: gridvars.$sm-breakpoint) {
+    padding: vars.$gapS;
   }
 
   a.logo {
@@ -80,12 +79,14 @@ header {
   }
 
   .logo {
-    flex: 0 0 360px;
+    flex: 1 1 280px;
+    max-width: 360px;
+    min-width: 0;
     display: flex;
     flex-direction: row;
     align-items: center;
     align-content: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: vars.$gapS;
 
     .glyph {
@@ -116,22 +117,53 @@ header {
     }
   }
 
-  ul.socials {
-    flex: 0 1 100%;
-    display: flex;
-    flex-direction: row;
-    align-items: flex-end;
-    align-content: flex-end;
-    justify-content: flex-end;
-    gap: vars.$gapS;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    & > li {
-      padding: 0;
-      margin: 0;
-      flex: 0 0 auto;
-      font-size: 24px;
+  @media screen and (max-width: gridvars.$sm-breakpoint) {
+    .logo {
+      flex: 1 1 100%;
+      max-width: none;
+      padding-right: calc(48px + vars.$gapS);
+    }
+  }
+
+  @media screen and (max-width: vars.$screensS) {
+    .logo {
+      .glyph {
+        flex-basis: calc(84px * 0.855);
+        min-width: 0;
+
+        svg {
+          display: block;
+          width: 100%;
+          height: auto;
+        }
+      }
+
+      .wordmarks .wordmark-heading {
+        font-size: calc(28px * 0.855);
+        line-height: calc(36px * 0.855);
+      }
+
+      .wordmarks .wordmark-subheading {
+        font-size: calc(12px * 0.855);
+        line-height: calc(16px * 0.855);
+      }
+    }
+  }
+
+  @media screen and (max-width: vars.$screensXS) {
+    .logo {
+      flex-direction: column;
+      align-items: flex-start;
+
+      .glyph {
+        flex: 0 0 auto;
+        width: calc(84px * 0.855 * 0.9);
+      }
+
+      .wordmarks {
+        flex: 0 1 auto;
+        width: 100%;
+      }
     }
   }
 }

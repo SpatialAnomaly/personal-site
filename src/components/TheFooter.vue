@@ -9,6 +9,15 @@ defineProps<{
   <footer>
     <div class="footer-inner">
       <div class="notice">
+        <a
+          class="linkedin"
+          href="https://www.linkedin.com/in/roryhurlburt/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+          LinkedIn
+        </a>
         {{ notice }}
       </div>
       <div class="watermark"><BaseLogo /></div>
@@ -22,7 +31,7 @@ defineProps<{
 @use '@/assets/_mixins.scss' as mixins;
 
 footer {
-  background-color: vars.$blue-darker;
+  background-color: vars.$green-darker;
   color: vars.$white;
   padding: vars.$gapL 0;
 
@@ -31,7 +40,7 @@ footer {
     padding: 0 vars.$gapL;
     display: flex;
     flex-direction: row;
-    align-items: center;
+    align-items: flex-end;
     align-content: center;
     justify-content: center;
     gap: vars.$gapL;
@@ -53,8 +62,24 @@ footer {
       }
     }
 
+    a.linkedin {
+      display: flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: vars.$gapS;
+      font-family: vars.$font-rubik;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+
+      i {
+        font-size: 18px;
+      }
+    }
+
     .watermark {
-      flex: 0 0 132px;
+      flex: 0 0 64px;
       margin-left: auto;
       @media screen and (max-width: gridvars.$lg-breakpoint) {
         margin-left: 0;

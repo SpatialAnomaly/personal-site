@@ -34,18 +34,18 @@ const internal = computed(() => props.path.startsWith('/') && !props.path.starts
   text-decoration: none;
   padding: 12px 32px;
   background-color: vars.$white;
-  color: vars.$blue;
+  color: vars.$green;
   border-radius: 12px;
   transition: all 0.08s linear;
 }
 
 .button:hover {
   background-color: vars.$gray-lighter;
-  color: vars.$blue-darker;
+  color: vars.$green-darker;
 }
 
 .button:active {
-  background-color: vars.$blue-lighter;
+  background-color: vars.$green-lighter;
   color: vars.$white;
 }
 </style>

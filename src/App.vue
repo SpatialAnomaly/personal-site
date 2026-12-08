@@ -1,35 +1,18 @@
 <script setup lang="ts">
-// Types
-import type { SocialItem } from './types/customTypes'
-
 // Components
 import TheHeader from './components/TheHeader.vue'
-import TheNavbar from './components/TheNavbar.vue'
 import TheFooter from './components/TheFooter.vue'
 
 // Fonts
 import '@fontsource/platypi'
 import '@fontsource/rubik'
+import '@fontsource/rubik/400-italic.css'
 
 /*
 function onRory() {
   alert('toot')
 }
 */
-
-// Social Links
-const socialItems: SocialItem[] = [
-  {
-    title: 'LinkedIn',
-    icon: 'fa-brands fa-linkedin',
-    path: 'https://www.linkedin.com/in/roryhurlburt/'
-  },
-  {
-    title: 'Github',
-    icon: 'fa-brands fa-github',
-    path: 'https://github.com/SpatialAnomaly'
-  }
-]
 
 // TODO
 /*
@@ -44,11 +27,9 @@ Nuxt, SSR Server Side Rendering
   <TheHeader
     altTxt="Rory Hurlburt - Some Title Blah"
     wordMarkHeading="Rory Hurlburt"
-    wordMarkSubheading="Some Kind of Subheading"
-    :socials="socialItems"
+    wordMarkSubheading="Principal UX/UI Designer & Digital Experience Architect"
   />
 
-  <TheNavbar />
   <main id="app-content">
     <router-view v-slot="{ Component, route }">
       <Transition name="fade" mode="out-in">
@@ -59,7 +40,7 @@ Nuxt, SSR Server Side Rendering
     </router-view>
   </main>
   <TheFooter
-    notice="lorem ipsum sit dolar lorem ipsum sit dolar lorem ipsum sit dolar lorem ipsum sit dolar lorem ipsum sit dolar lorem ipsum sit dolar lorem ipsum sit dolar "
+    notice="Based in Western Massachusetts (EST) • Open to US Remote Roles • Client and employer work shown for portfolio purposes; all trademarks belong to their respective owners."
   />
 </template>
 

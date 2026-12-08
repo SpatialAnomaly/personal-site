@@ -36,7 +36,7 @@ a.nav-button:visited {
   text-transform: uppercase;
   text-decoration: none;
   padding: 8px 32px;
-  background-color: vars.$blue-darker;
+  background-color: vars.$green-darker;
   color: vars.$white;
   border-radius: 12px;
   transition: all 0.08s linear;
@@ -60,6 +60,10 @@ a.nav-button:visited {
     display: flex;
     justify-content: flex-start;
     width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    background-color: transparent;
+    border-radius: 12px;
   }
 }
 
@@ -67,13 +71,13 @@ a.nav-button:visited {
 a.nav-button.active,
 .nav-button:hover,
 a.nav-button:hover {
-  background-color: vars.$yellow;
-  color: vars.$blue-darker;
+  background-color: vars.$green-warm;
+  color: vars.$green-darker;
 }
 
 .nav-button:active,
 a.nav-button:active {
-  background-color: vars.$blue-lighter;
-  color: vars.$blue-darker;
+  background-color: vars.$green-lighter;
+  color: vars.$green-darker;
 }
 </style>

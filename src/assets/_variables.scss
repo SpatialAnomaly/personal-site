@@ -1,11 +1,9 @@
 /* Colors */
-$red: #c73e1d;
-$yellow: #cba328;
-$blue-lighter: #5d6083;
-$blue: #2b2d42;
-$blue-bright: #1222d3;
-$blue-dark: #2b2d42;
-$blue-darker: #414361;
+$green-warm: #c4cb8c;
+$green-warm-deep: #7d8c3a;
+$green-lighter: #66756c;
+$green: #24312b;
+$green-darker: #3a4941;
 $gray-lighter: #e1e1e1;
 $gray-light: #c6c6c6;
 $gray: #6c6c6c;
@@ -36,6 +34,7 @@ $gapL: 64px;
 $gapX: 124px;
 
 /* Widths for Media Queries */
+$screensXS: 370px;
 $screensS: 576px;
 $screensM: 992px;
 $screensL: 1440px;

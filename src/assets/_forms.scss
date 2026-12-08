@@ -6,7 +6,7 @@ input[type='email'] {
   font-family: inherit;
   padding: 12px 16px;
   background-color: $white;
-  color: $blue;
+  color: $green;
   border-radius: 12px;
   width: 100%;
 }
@@ -18,7 +18,7 @@ textarea {
   font-family: inherit;
   padding: 12px 16px;
   background-color: $white;
-  color: $blue;
+  color: $green;
   border-radius: 12px;
   width: 100%;
   height: $em * 12;
@@ -35,15 +35,15 @@ textarea {
   text-decoration: none;
   padding: 12px 32px;
   background-color: $white;
-  color: $blue;
+  color: $green;
   border-radius: 12px;
   transition: all 0.08s linear;
   &:hover {
     background-color: $gray-lighter;
-    color: $blue-darker;
+    color: $green-darker;
   }
   &:active {
-    background-color: $blue-lighter;
+    background-color: $green-lighter;
     color: $white;
   }
 }
@@ -70,7 +70,7 @@ ul.formkit-messages {
   padding: $gapS;
   margin: 0;
   list-style: none;
-  background-color: $blue-darker;
+  background-color: $green-darker;
   color: $white;
   border-radius: 12px;
   z-index: 1;
@@ -87,7 +87,7 @@ ul.formkit-messages {
     position: absolute;
     pointer-events: none;
     border-color: rgba(0, 0, 0, 0);
-    border-right-color: $blue-darker;
+    border-right-color: $green-darker;
     border-width: 8px;
     margin-top: -8px;
   }

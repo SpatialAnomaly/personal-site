@@ -17,6 +17,22 @@ $heading-sizes: (
   }
 }
 
+@media screen and (max-width: $md-breakpoint) {
+  @each $heading, $size in $heading-sizes {
+    #{$heading} {
+      font-size: calc(#{$size} * 0.72);
+    }
+  }
+}
+
+@media screen and (max-width: $sm-breakpoint) {
+  @each $heading, $size in $heading-sizes {
+    #{$heading} {
+      font-size: calc(#{$size} * 0.68);
+    }
+  }
+}
+
 p {
   font-family: $font-rubik;
   font-size: clamp(#{$font-size-paragraph-min}, 1vw, #{$font-size-paragraph-max});
@@ -31,6 +47,10 @@ body {
   font-weight: 400;
 }
 
+em {
+  font-style: italic;
+}
+
 a:link:not(.button),
 a:visited:not(.button) {
   color: $white;
@@ -39,7 +59,7 @@ a:visited:not(.button) {
 }
 
 a:hover:not(.button) {
-  color: $yellow;
+  color: $green-warm;
   font-weight: 700;
   text-decoration: none;
 }
@@ -51,5 +71,5 @@ a:active:not(.button) {
 }
 
 *:focus-visible {
-  outline: 4px dashed darkorange;
+  outline: 4px dashed $green-warm;
 }
