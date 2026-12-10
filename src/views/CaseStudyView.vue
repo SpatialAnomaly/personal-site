@@ -1,41 +1,31 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, type Component } from 'vue'
 import { useRoute } from 'vue-router'
-import BaseButton from '@/components/BaseButton.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
 import { findWorkCard } from '@/data/work'
+import PJLibraryInfoArchitectureView from '@/views/work/PJLibraryInfoArchitectureView.vue'
+import PJLibraryDesignSystemView from '@/views/work/PJLibraryDesignSystemView.vue'
+import PJLibraryEnrollmentView from '@/views/work/PJLibraryEnrollmentView.vue'
+import RedisiteView from '@/views/work/RedisiteView.vue'
+
+const studyViews: Record<string, Component> = {
+  'pj-library-info-architecture': PJLibraryInfoArchitectureView,
+  'pj-library-design-system': PJLibraryDesignSystemView,
+  'pj-library-enrollment': PJLibraryEnrollmentView,
+  redisite: RedisiteView
+}
 
 const route = useRoute()
 
-const study = computed(() => {
-  const slug = route.params.slug
-  return typeof slug === 'string' ? findWorkCard(slug) : undefined
+const slug = computed(() => (typeof route.params.slug === 'string' ? route.params.slug : ''))
+
+const studyView = computed(() => {
+  if (!findWorkCard(slug.value)) return undefined
+  return studyViews[slug.value]
 })
 </script>
 
 <template>
-  <NotFoundView v-if="!study" />
-  <div v-else class="container">
-    <div class="row">
-      <div class="column-6 column-md-6">
-        <h1>{{ study.title }}</h1>
-      </div>
-    </div>
-    <div class="row">
-      <div class="column-6 column-md-4">
-        <picture>
-          <source :srcset="study.image.srcset.large" media="(min-width: 992px)" />
-          <source :srcset="study.image.srcset.medium" media="(min-width: 577px)" />
-          <source :srcset="study.image.srcset.small" media="(max-width: 576px)" />
-          <img :src="study.image.src" :alt="study.image.alt" />
-        </picture>
-      </div>
-    </div>
-    <div class="row">
-      <div class="column-4 column-md-4">
-        <p class="lead">{{ study.description }}</p>
-        <BaseButton title="Back to work" path="/work" />
-      </div>
-    </div>
-  </div>
+  <component :is="studyView" v-if="studyView" />
+  <NotFoundView v-else />
 </template>

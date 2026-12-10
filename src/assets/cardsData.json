@@ -1,66 +1,66 @@
 [
   {
-    "slug": "card-1",
-    "title": "Card 1",
-    "description": "This is the description for card 1.",
+    "slug": "pj-library-info-architecture",
+    "title": "PJ Library Information Architecture",
+    "description": "Case study layout and copy are still in progress.",
     "color": "card-warm",
     "image": {
       "src": "https://placehold.co/800x600",
-      "alt": "Card 1 Placeholder",
+      "alt": "PJ Library information architecture placeholder",
       "srcset": {
         "small": "https://placehold.co/400x300",
         "medium": "https://placehold.co/800x600",
         "large": "https://placehold.co/1600x1200"
       }
     },
-    "link": "/work/card-1"
+    "link": "/work/pj-library-info-architecture"
   },
   {
-    "slug": "card-2",
-    "title": "Card 2",
-    "description": "This is the description for card 2.",
+    "slug": "pj-library-design-system",
+    "title": "PJ Library Design System",
+    "description": "Case study layout and copy are still in progress.",
     "color": "card-deep",
     "image": {
       "src": "https://placehold.co/800x600",
-      "alt": "Card 2 Placeholder",
+      "alt": "PJ Library design system placeholder",
       "srcset": {
         "small": "https://placehold.co/400x300",
         "medium": "https://placehold.co/800x600",
         "large": "https://placehold.co/1600x1200"
       }
     },
-    "link": "/work/card-2"
+    "link": "/work/pj-library-design-system"
   },
   {
-    "slug": "card-3",
-    "title": "Card 3",
-    "description": "This is the description for card 3.",
+    "slug": "pj-library-enrollment",
+    "title": "PJ Library Enrollment",
+    "description": "Case study layout and copy are still in progress.",
     "color": "card-deep",
     "image": {
       "src": "https://placehold.co/800x600",
-      "alt": "Card 3 Placeholder",
+      "alt": "PJ Library enrollment placeholder",
       "srcset": {
         "small": "https://placehold.co/400x300",
         "medium": "https://placehold.co/800x600",
         "large": "https://placehold.co/1600x1200"
       }
     },
-    "link": "/work/card-3"
+    "link": "/work/pj-library-enrollment"
   },
   {
-    "slug": "card-4",
-    "title": "Card 4",
-    "description": "This is the description for card 4.",
+    "slug": "redisite",
+    "title": "RediSite",
+    "description": "Case study layout and copy are still in progress.",
     "color": "card-warm",
     "image": {
       "src": "https://placehold.co/800x600",
-      "alt": "Card 4 Placeholder",
+      "alt": "RediSite placeholder",
       "srcset": {
         "small": "https://placehold.co/400x300",
         "medium": "https://placehold.co/800x600",
         "large": "https://placehold.co/1600x1200"
       }
     },
-    "link": "/work/card-4"
+    "link": "/work/redisite"
   }
 ]

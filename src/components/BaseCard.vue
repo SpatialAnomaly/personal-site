@@ -60,7 +60,8 @@ defineProps<{
         border-radius: 32px;
         margin-bottom: 8px;
         overflow: hidden;
-        width: 100%;
+        width: 96%;
+        left: 2%;
         height: auto;
         position: relative;
         img {
@@ -110,14 +111,14 @@ defineProps<{
         position: relative;
       }
 
-      &:after {
+      &:before {
         content: ' ';
         display: block;
-        z-index: 1;
+        z-index: -1;
         position: absolute;
         top: -32px;
         left: 32px;
-        width: 224px;
+        width: 184px;
         height: 64px;
         border-radius: 32px;
         background-color: vars.$green-darker;
@@ -128,20 +129,20 @@ defineProps<{
           width: 124px;
         }
       }
-      &:before {
+
+      &:after {
         content: ' ';
-        z-index: -4;
-        position: absolute;
         display: block;
-        width: 100%;
-        height: 100%;
+        z-index: -1;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 92%;
+        height: 92%;
         background-color: vars.$green-lighter;
-        bottom: 0px;
-        left: 0px;
         border-radius: 32px;
-        transform: skewY(-0deg) translateY(-0px);
-        transition: all 1.24s ease-in-out;
-        transition-delay: 0.24s;
+        transform: skewX(-0deg) translateX(-0px);
+        transition: all 0.32s ease-in-out;
       }
     }
     /* Hover Effects */
@@ -152,14 +153,12 @@ defineProps<{
     &:hover {
       z-index: 1;
       .card-thumb {
-        transform: translateY(-16px) rotate(-1deg);
+        transform: translateY(-8px) rotate(-1deg);
       }
-      .card-content {
-        transform: skewY(0deg);
-      }
-      .card-content:before {
-        width: 96%;
-        transform: skewY(-3deg) translateY(-16px);
+      .card-content:after {
+        height: 86%;
+        width: 50%;
+        transform: skewX(6deg) translateX(-8px);
       }
     }
   }

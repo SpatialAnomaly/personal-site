@@ -53,7 +53,7 @@ Nuxt, SSR Server Side Rendering
 }
 
 .content {
-  padding: vars.$gapL 0;
+  padding: 0 0 vars.$gapL 0;
   transition: all 0.32s linear;
 }
 

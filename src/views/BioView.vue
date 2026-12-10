@@ -86,7 +86,7 @@ const portrait = {
         </div>
       </div>
       <div class="row">
-        <div class="column-2 column-md-2">
+        <div class="column-3 column-md-3">
           <h3>UX &amp; Systems</h3>
           <ul>
             <li>Design Systems</li>
@@ -95,9 +95,10 @@ const portrait = {
             <li>Conditional Logic Flows</li>
             <li>Wireframing &amp; Prototyping</li>
             <li>WCAG Accessibility</li>
+            <li>UX Research & Testing</li>
           </ul>
         </div>
-        <div class="column-2 column-md-2">
+        <div class="column-3 column-md-3">
           <h3>Visual &amp; Brand Craft</h3>
           <ul>
             <li>UI Design</li>
@@ -106,13 +107,22 @@ const portrait = {
             <li>Brand-to-UI Translation</li>
           </ul>
         </div>
-        <div class="column-2 column-md-2">
+        <div class="column-3 column-md-3">
           <h3>Tools &amp; Stack</h3>
           <ul>
             <li>Figma (Auto-Layout, Variables/Tokens)</li>
             <li>HTML/CSS</li>
             <li>Modern CMS Architecture</li>
             <li>Cross-Functional Product Delivery</li>
+          </ul>
+        </div>
+        <div class="column-3 column-md-3">
+          <h3>AI-Assisted Workflow</h3>
+          <ul>
+            <li>Rapid Interactive Prototyping</li>
+            <li>Design System Iteration, Governance & Cleanup</li>
+            <li>Spec & Requirements Generation and Documentation</li>
+            <li>UX Research & Testing</li>
           </ul>
         </div>
       </div>
@@ -122,9 +132,10 @@ const portrait = {
       <div class="column-4 column-md-4 story">
         <h2>But wait! There’s more…</h2>
         <p>
-          I have worked as a full stack developer for many years although I've always had the heart
-          of a creative. This has given me valuable insight and perspective into designing fantastic
-          products for external and internal end-users.
+          I have also worked as a full stack developer for many years, although I've always had the
+          heart of a creative which has kept me user-first in my approach. This has given me
+          valuable insight and perspective into designing fantastic products for external and
+          internal end-users.
         </p>
         <p>
           Outside of my professional UX work, you can find me hiking on trails around Western
