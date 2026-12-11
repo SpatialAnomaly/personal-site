@@ -5,7 +5,7 @@ type NarrowCard = {
 }
 
 const NARROW_QUERY = '(max-width: 576px)'
-const ENTER_DELAY_MS = 250
+const ENTER_DELAY_MS = 0
 
 const narrowCards = new Set<NarrowCard>()
 let activeCard: NarrowCard | null = null
