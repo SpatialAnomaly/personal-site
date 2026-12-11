@@ -54,6 +54,15 @@ footer {
       padding: 0 vars.$gapM;
     }
 
+    @media screen and (max-width: gridvars.$md-breakpoint) {
+      flex-direction: column;
+      align-items: flex-start;
+      align-content: flex-start;
+      justify-content: flex-start;
+      gap: vars.$gapM;
+      padding: 0 vars.$gapS;
+    }
+
     .notice {
       flex: 0 0 50%;
       @media screen and (max-width: gridvars.$lg-breakpoint) {

@@ -1,16 +1,165 @@
+<script lang="ts">
+type NarrowCard = {
+  el: HTMLElement
+  setActive: (active: boolean) => void
+}
+
+const NARROW_QUERY = '(max-width: 576px)'
+const ENTER_DELAY_MS = 250
+
+const narrowCards = new Set<NarrowCard>()
+let activeCard: NarrowCard | null = null
+let pendingCard: NarrowCard | null = null
+let enterTimer: number | null = null
+let narrowMedia: MediaQueryList | null = null
+let cardObserver: IntersectionObserver | null = null
+
+function clearEnterTimer() {
+  if (enterTimer === null) return
+  window.clearTimeout(enterTimer)
+  enterTimer = null
+}
+
+function isFullyInView(el: HTMLElement) {
+  const rect = el.getBoundingClientRect()
+  if (rect.width <= 0 || rect.height <= 0) return false
+
+  return (
+    rect.top >= -1 &&
+    rect.left >= -1 &&
+    rect.bottom <= window.innerHeight + 1 &&
+    rect.right <= window.innerWidth + 1
+  )
+}
+
+function topmostFullyVisible() {
+  let winner: NarrowCard | null = null
+  let winnerTop = Infinity
+
+  for (const card of narrowCards) {
+    if (!isFullyInView(card.el)) continue
+    const top = card.el.getBoundingClientRect().top
+    if (top < winnerTop) {
+      winner = card
+      winnerTop = top
+    }
+  }
+
+  return winner
+}
+
+function deactivateCard() {
+  activeCard?.setActive(false)
+  activeCard = null
+}
+
+function syncNarrowCards() {
+  if (!narrowMedia?.matches) {
+    clearEnterTimer()
+    pendingCard = null
+    deactivateCard()
+    return
+  }
+
+  const next = topmostFullyVisible()
+
+  if (next === activeCard) {
+    clearEnterTimer()
+    pendingCard = null
+    return
+  }
+
+  if (next && next === pendingCard && enterTimer !== null) return
+
+  clearEnterTimer()
+  deactivateCard()
+  pendingCard = next
+  if (!next) return
+
+  enterTimer = window.setTimeout(() => {
+    enterTimer = null
+    if (!narrowMedia?.matches || topmostFullyVisible() !== pendingCard || !pendingCard) {
+      pendingCard = null
+      syncNarrowCards()
+      return
+    }
+
+    pendingCard.setActive(true)
+    activeCard = pendingCard
+    pendingCard = null
+  }, ENTER_DELAY_MS)
+}
+
+function watchNarrowCards() {
+  if (cardObserver) return
+
+  narrowMedia = window.matchMedia(NARROW_QUERY)
+  cardObserver = new IntersectionObserver(syncNarrowCards, { threshold: [0, 1] })
+  narrowMedia.addEventListener('change', syncNarrowCards)
+  window.addEventListener('scroll', syncNarrowCards, { passive: true })
+  window.addEventListener('resize', syncNarrowCards)
+}
+
+function registerNarrowCard(card: NarrowCard) {
+  narrowCards.add(card)
+  watchNarrowCards()
+  cardObserver?.observe(card.el)
+  syncNarrowCards()
+}
+
+function unregisterNarrowCard(card: NarrowCard) {
+  cardObserver?.unobserve(card.el)
+  narrowCards.delete(card)
+  if (activeCard === card) {
+    card.setActive(false)
+    activeCard = null
+  }
+  if (pendingCard === card) {
+    clearEnterTimer()
+    pendingCard = null
+  }
+  syncNarrowCards()
+}
+</script>
+
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import type { WorkCard } from '@/types/customTypes'
 import BaseButton from './BaseButton.vue'
 
 defineProps<{
   card: WorkCard
 }>()
+
+const cardEl = ref<HTMLElement | null>(null)
+const isInview = ref(false)
+
+let registration: NarrowCard | null = null
+
+onMounted(() => {
+  const el = cardEl.value
+  if (!el) return
+
+  registration = {
+    el,
+    setActive(active) {
+      isInview.value = active
+    }
+  }
+  registerNarrowCard(registration)
+})
+
+onBeforeUnmount(() => {
+  if (!registration) return
+  unregisterNarrowCard(registration)
+  registration = null
+})
 </script>
 
 <template>
   <Transition name="slide">
     <div v-if="card.title != ''" class="column-3 column-md-2 card-wrap">
-      <div :class="'card' + ' ' + card.color">
+      <div ref="cardEl" :class="['card', card.color, { 'is-inview': isInview }]">
         <div class="card-thumb">
           <picture>
             <!-- Large devices (≥992px) -->
@@ -150,7 +299,8 @@ defineProps<{
       transform: translateY(64px) rotate(0deg);
       z-index: -1;
     }
-    &:hover {
+
+    @mixin card-active {
       z-index: 1;
       .card-thumb {
         transform: translateY(-8px) rotate(-1deg);
@@ -160,6 +310,11 @@ defineProps<{
         width: 50%;
         transform: skewX(6deg) translateX(-8px);
       }
+    }
+
+    &:hover,
+    &.is-inview {
+      @include card-active;
     }
   }
 }
