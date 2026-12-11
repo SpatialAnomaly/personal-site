@@ -5,7 +5,7 @@ type NarrowCard = {
 }
 
 const NARROW_QUERY = '(max-width: 576px)'
-const ENTER_DELAY_MS = 0
+const ENTER_DELAY_MS = 120
 
 const narrowCards = new Set<NarrowCard>()
 let activeCard: NarrowCard | null = null
@@ -13,6 +13,8 @@ let pendingCard: NarrowCard | null = null
 let enterTimer: number | null = null
 let narrowMedia: MediaQueryList | null = null
 let cardObserver: IntersectionObserver | null = null
+let loadScrollY = 0
+let openedWithScroll = false
 
 function clearEnterTimer() {
   if (enterTimer === null) return
@@ -32,12 +34,12 @@ function isFullyInView(el: HTMLElement) {
   )
 }
 
-function topmostFullyVisible() {
+function topmostCard(requireFullView: boolean) {
   let winner: NarrowCard | null = null
   let winnerTop = Infinity
 
   for (const card of narrowCards) {
-    if (!isFullyInView(card.el)) continue
+    if (requireFullView && !isFullyInView(card.el)) continue
     const top = card.el.getBoundingClientRect().top
     if (top < winnerTop) {
       winner = card
@@ -46,6 +48,28 @@ function topmostFullyVisible() {
   }
 
   return winner
+}
+
+function loadCandidate() {
+  let winner: NarrowCard | null = null
+  let winnerTop = Infinity
+
+  for (const card of narrowCards) {
+    const rect = card.el.getBoundingClientRect()
+    const onScreen = rect.bottom > 0 && rect.top < window.innerHeight
+    if (!onScreen || rect.top >= winnerTop) continue
+    winner = card
+    winnerTop = rect.top
+  }
+
+  return winner
+}
+
+function currentCandidate() {
+  // On load the first visible card plays even if its bottom sits just past the fold.
+  // After the viewer scrolls, only a fully visible card can hold the effect.
+  if (!openedWithScroll) return loadCandidate()
+  return topmostCard(true)
 }
 
 function deactivateCard() {
@@ -61,7 +85,7 @@ function syncNarrowCards() {
     return
   }
 
-  const next = topmostFullyVisible()
+  const next = currentCandidate()
 
   if (next === activeCard) {
     clearEnterTimer()
@@ -78,7 +102,7 @@ function syncNarrowCards() {
 
   enterTimer = window.setTimeout(() => {
     enterTimer = null
-    if (!narrowMedia?.matches || topmostFullyVisible() !== pendingCard || !pendingCard) {
+    if (!narrowMedia?.matches || currentCandidate() !== pendingCard || !pendingCard) {
       pendingCard = null
       syncNarrowCards()
       return
@@ -90,13 +114,19 @@ function syncNarrowCards() {
   }, ENTER_DELAY_MS)
 }
 
+function onScroll() {
+  if (!openedWithScroll && Math.abs(window.scrollY - loadScrollY) > 2) openedWithScroll = true
+  syncNarrowCards()
+}
+
 function watchNarrowCards() {
   if (cardObserver) return
 
+  loadScrollY = window.scrollY
   narrowMedia = window.matchMedia(NARROW_QUERY)
   cardObserver = new IntersectionObserver(syncNarrowCards, { threshold: [0, 1] })
   narrowMedia.addEventListener('change', syncNarrowCards)
-  window.addEventListener('scroll', syncNarrowCards, { passive: true })
+  window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('resize', syncNarrowCards)
 }
 
